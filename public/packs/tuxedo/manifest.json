@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "id": "tuxedo",
+  "name": "奥利奥",
+  "description": "穿着白衬衫的小奶牛猫，专注写代码的冷静派",
+  "canvas": {
+    "width": 320,
+    "height": 240
+  },
+  "layers": {
+    "base": "base.svg",
+    "head": "head.svg",
+    "pupils": "pupils.svg",
+    "mousePad": "mouse-pad.svg",
+    "faceIdle": "face-idle.svg",
+    "faceBlink": "face-blink.svg",
+    "faceSleeping": "face-sleeping.svg",
+    "facePoke": "face-poke.svg",
+    "pawLeftUp": "paw-left-up.svg",
+    "pawLeftDown": "paw-left-down.svg",
+    "pawRightUp": "paw-right-up.svg",
+    "pawRightDown": "paw-right-down.svg",
+    "mouseBody": "mouse-body.svg",
+    "mouseBodyClick": "mouse-body-click.svg",
+    "mousePaw": "mouse-paw.svg",
+    "mousePawClick": "mouse-paw-click.svg"
+  },
+  "headTrack": {
+    "pivotX": 146,
+    "pivotY": 138,
+    "shiftX": 7,
+    "shiftY": 4.5,
+    "maxTiltDeg": 7.5,
+    "eyeRangeX": 4.2,
+    "eyeRangeY": 3.4
+  },
+  "mouseTrack": {
+    "originX": 256,
+    "originY": 174,
+    "rangeX": 22,
+    "rangeY": 13,
+    "maxTiltDeg": 8,
+    "armAnchor": {
+      "shoulderX": 196,
+      "shoulderY": 148,
+      "furColor": "#3E424D",
+      "outlineColor": "#3B2C28",
+      "armWidth": 20,
+      "wristOffsetX": -16,
+      "wristOffsetY": -12
+    }
+  },
+  "keyBubbleAnchor": {
+    "x": 148,
+    "y": 20
+  },
+  "keyOverrides": {
+    "Enter": {
+      "pose": "right_paw",
+      "layer": "enter-burst.svg",
+      "durationMs": 220
+    }
+  }
+}

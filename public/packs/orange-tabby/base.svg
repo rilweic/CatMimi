@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240" fill="none">
+
+  <!-- Soft ambient shadow under desk -->
+  <ellipse cx="160" cy="222" rx="138" ry="12" fill="#2A1F1C" opacity="0.12"/>
+
+  <!-- Cute peeking tail on left -->
+  <path d="M74 162 C44 156 34 128 48 112 C56 103 68 110 64 121 C60 132 68 144 82 148"
+        fill="#F8A95B" stroke="#3B2C28" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Cat shoulders & torso anchored behind desk -->
+  <path d="M76 178 C76 142 86 122 108 118 L184 118 C206 122 216 142 216 178 Z"
+        fill="#F8A95B" stroke="#3B2C28" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="146" cy="156" rx="34" ry="20" fill="#FFE7C7"/>
+
+  <!-- Slanted cozy desk surface -->
+  <path d="M22 172 L298 156 C305 155.6 310 161 310 168 L306 208 C305.5 214 300 219 294 219.4 L28 226 C21 226.2 16 221 16 214 L16 180 C16 175.6 18.6 172.2 22 172 Z"
+        fill="#FFF4E4" stroke="#3B2C28" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M17 206 L306 198 L305 210 C304.5 215 300 219 294 219.4 L28 226 C21.5 226.2 17 221 17 215 Z"
+        fill="#E8CFAF" stroke="#3B2C28" stroke-width="3.6" stroke-linejoin="round"/>
+
+  <!-- Miniature mechanical keyboard -->
+  <g transform="translate(52, 166) rotate(-3.2)">
+    <rect x="0" y="0" width="146" height="44" rx="10" fill="#F4EDE4" stroke="#3B2C28" stroke-width="3.6"/>
+    <rect x="8" y="6" width="14" height="9" rx="3" fill="#FF9E6D" stroke="#3B2C28" stroke-width="2"/>
+    <rect x="26" y="6" width="14" height="9" rx="3" fill="#FFFFFF" stroke="#3B2C28" stroke-width="2"/>
+    <rect x="44" y="6" width="14" height="9" rx="3" fill="#FFFFFF" stroke="#3B2C28" stroke-width="2"/>
+    <rect x="62" y="6" width="14" height="9" rx="3" fill="#FFFFFF" stroke="#3B2C28" stroke-width="2"/>
+    <rect x="80" y="6" width="14" height="9" rx="3" fill="#FFFFFF" stroke="#3B2C28" stroke-width="2"/>
+    <rect x="98" y="6" width="14" height="9" rx="3" fill="#FFFFFF" stroke="#3B2C28" stroke-width="2"/>
+    <rect x="116" y="6" width="22" height="9" rx="3" fill="#89C9B8" stroke="#3B2C28" stroke-width="2"/>
+    <rect x="8" y="18" width="18" height="9" rx="3" fill="#FFFFFF" stroke="#3B2C28" stroke-width="2"/>
+    <rect x="30" y="18" width="14" height="9" rx="3" fill="#FFFFFF" stroke="#3B2C28" stroke-width="2"/>
+    <rect x="48" y="18" width="14" height="9" rx="3" fill="#FFFFFF" stroke="#3B2C28" stroke-width="2"/>
+    <rect x="66" y="18" width="14" height="9" rx="3" fill="#FFFFFF" stroke="#3B2C28" stroke-width="2"/>
+    <rect x="84" y="18" width="14" height="9" rx="3" fill="#FFFFFF" stroke="#3B2C28" stroke-width="2"/>
+    <rect x="102" y="18" width="14" height="9" rx="3" fill="#FFFFFF" stroke="#3B2C28" stroke-width="2"/>
+    <rect x="120" y="18" width="18" height="9" rx="3" fill="#FF9E6D" stroke="#3B2C28" stroke-width="2"/>
+    <rect x="8" y="30" width="22" height="8" rx="3" fill="#FFFFFF" stroke="#3B2C28" stroke-width="2"/>
+    <rect x="34" y="30" width="66" height="8" rx="3" fill="#89C9B8" stroke="#3B2C28" stroke-width="2"/>
+    <rect x="104" y="30" width="15" height="8" rx="3" fill="#FFFFFF" stroke="#3B2C28" stroke-width="2"/>
+    <rect x="123" y="30" width="15" height="8" rx="3" fill="#FFFFFF" stroke="#3B2C28" stroke-width="2"/>
+  </g>
+
+</svg>

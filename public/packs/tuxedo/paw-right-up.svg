@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240" fill="none">
+
+  <!-- Connected right arm raised from right shoulder -->
+  <path d="M208 164 C216 148 216 132 208 120 C200 109 186 112 182 125 C179 136 179 148 176 160 Z"
+        fill="#3E424D"/>
+  <!-- Cream/white mitten tip -->
+  <path d="M213 135 C213 123 207 113 197 113 C188 113 183 122 182 134 C190 137 204 138 213 135 Z"
+        fill="#FFFFFF"/>
+  <!-- Cute pink toe beans -->
+  <ellipse cx="197" cy="127" rx="4.6" ry="3.8" fill="#F29CA8"/>
+  <circle cx="191" cy="121" r="2.2" fill="#F29CA8"/>
+  <circle cx="197" cy="118.5" r="2.2" fill="#F29CA8"/>
+  <circle cx="203" cy="121" r="2.2" fill="#F29CA8"/>
+  <!-- Open-bottom arm outline (melts cleanly into right shoulder) -->
+  <path d="M208 160 C215 147 215 131 208 120 C200 109 186 112 182 125 C179 136 179 147 177 157"
+        stroke="#3B2C28" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

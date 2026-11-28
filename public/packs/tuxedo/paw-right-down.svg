@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240" fill="none">
+
+  <!-- Connected right arm arching smoothly from right shoulder onto keyboard -->
+  <path d="M206 146 C206 164 196 184 180 189 C165 192 158 180 162 166 C166 156 174 148 182 142 Z"
+        fill="#3E424D"/>
+  <!-- Rounded mitten paw resting on right keycaps -->
+  <path d="M192 169 C190 182 183 190 173 189 C163 188 159 179 162 168 C172 165 184 166 192 169 Z"
+        fill="#FFFFFF"/>
+  <!-- Open-top arm contour (joins seamlessly into right shoulder) -->
+  <path d="M205 146 C205 165 195 185 178 189 C164 192 158 180 162 166 C166 157 172 151 178 147"
+        stroke="#3B2C28" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Paw toes -->
+  <path d="M170 188 L171 181 M179 188 L179 181" stroke="#3B2C28" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Cute tap impact marks -->
+  <path d="M150 178 L143 173 M151 188 L143 189" stroke="#FFD166" stroke-width="3" stroke-linecap="round"/>
+
+</svg>
