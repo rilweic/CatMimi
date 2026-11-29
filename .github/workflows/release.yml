@@ -6,8 +6,56 @@ on:
       - "v*"
 
 jobs:
+  # Create (or reuse) the GitHub release once, then let every matrix job upload into it.
+  # Otherwise three concurrent jobs race to create a release for the same tag.
+  create-release:
+    name: Create release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      release_id: ${{ steps.create-release.outputs.result }}
+    steps:
+      - name: Create or reuse release
+        id: create-release
+        uses: actions/github-script@v7
+        env:
+          TAG: ${{ github.ref_name }}
+        with:
+          script: |
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const tag = process.env.TAG;
+            try {
+              const existing = await github.rest.repos.getReleaseByTag({ owner, repo, tag });
+              return existing.data.id;
+            } catch (error) {
+              if (error.status !== 404) throw error;
+            }
+            const created = await github.rest.repos.createRelease({
+              owner,
+              repo,
+              tag_name: tag,
+              name: `Cat Pet ${tag}`,
+              body: [
+                "## 下载",
+                "",
+                "- macOS Apple 芯片（M 系列）：下载文件名包含 `aarch64` 的 DMG。",
+                "- macOS Intel：下载文件名包含 `x86_64` 的 DMG。",
+                "- Windows x64：下载 MSI 安装包或 NSIS 安装程序（EXE）。",
+                "",
+                "macOS 首次运行后，需要在“系统设置 → 隐私与安全性 → 输入监控”中允许 Cat Pet，才能同步全局键鼠操作。",
+                "",
+                "当前安装包未做代码签名/公证，macOS 首次打开可能需右键“打开”，Windows 可能提示 SmartScreen。",
+              ].join("\n"),
+              draft: false,
+              prerelease: false,
+            });
+            return created.data.id;
+
   build:
     name: ${{ matrix.name }}
+    needs: create-release
     permissions:
       contents: write
     timeout-minutes: 60
@@ -28,6 +76,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Set up pnpm
         uses: pnpm/action-setup@v4
@@ -65,16 +115,5 @@ jobs:
         with:
           projectPath: ./
           tauriScript: pnpm tauri
-          tagName: ${{ github.ref_name }}
-          releaseName: Cat Pet ${{ github.ref_name }}
-          releaseBody: |
-            ## 下载
-
-            - macOS Apple 芯片（M 系列）：下载文件名包含 `aarch64` 的 DMG。
-            - macOS Intel：下载文件名包含 `x86_64` 的 DMG。
-            - Windows x64：下载 MSI 安装包或 NSIS 安装程序（EXE）。
-
-            macOS 首次运行后，需要在“系统设置 → 隐私与安全性 → 输入监控”中允许 Cat Pet，才能同步全局键鼠操作。
-          releaseDraft: false
-          prerelease: false
+          releaseId: ${{ needs.create-release.outputs.release_id }}
           args: ${{ matrix.target && format('--target {0}', matrix.target) || '' }}
