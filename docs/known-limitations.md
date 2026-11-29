@@ -16,8 +16,8 @@
 - **正确修法**：前端加载完 packs 后通过命令把 roster 推给 Rust，Rust 用 `TrayIcon::set_menu` 重建菜单；当前 `app.manage` 的单实例 `PetMenu` 需要改成可替换，勾选态要跨重建同步。
 - **决定**：2026-11-29 评审后保留现状，等真的有自定义 pack 需求再做。
 
-## 3. Windows 输入钩子未在本机类型检查
+## 3. Windows 输入钩子未实机验证
 
-- **现状**：`src-tauri/src/input_hook.rs` 的 Windows 分支是 `#[cfg(target_os = "windows")]`，在 macOS 上 `cargo check` 不会编译它；本机也没有安装 MSVC target，因此这部分改动只经过人工审阅。
-- **影响**：Windows 侧编译错误无法在 macOS 上提前暴露。
-- **做法**：发 Windows 包前，先在 Windows 机器上执行一次 `cargo check`（或直接 `cargo tauri build`）。
+- **现状**：Release 工作流会在 `windows-latest` 上编译 Windows 分支，但 macOS 本机开发环境无法进行 Windows 系统级运行验证。
+- **影响**：编译错误会由 CI 暴露，但全局键鼠同步、隐私规则和系统兼容性仍需实机确认。
+- **做法**：发布 Windows 包后，在 Windows 机器上验证键鼠同步、密码输入隐私规则和隐私静音。

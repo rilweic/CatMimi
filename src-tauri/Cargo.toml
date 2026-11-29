@@ -1,6 +1,6 @@
 [package]
 name = "cat-pet"
-version = "0.1.0"
+version = "0.1.1"
 description = "Cross-platform keyboard & mouse synchronized desktop cat companion"
 authors = ["cat-pet contributors"]
 edition = "2021"

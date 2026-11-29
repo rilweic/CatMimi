@@ -590,7 +590,8 @@ mod windows_impl {
             return true;
         }
         UIA.with(|cell| {
-            let Some(uia) = cell.borrow().as_ref() else {
+            let binding = cell.borrow();
+            let Some(uia) = binding.as_ref() else {
                 return false;
             };
             unsafe {
