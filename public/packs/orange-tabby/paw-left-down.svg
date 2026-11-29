@@ -4,9 +4,9 @@
   
   <defs>
     <linearGradient id="lDown" x1="0" y1="162" x2="0" y2="262" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#F4A657" stop-opacity="0"/>
-      <stop offset="22%" stop-color="#F4A657"/>
-      <stop offset="68%" stop-color="#F4A657"/>
+      <stop offset="0%" stop-color="#FFF1E3" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#FFF1E3"/>
+      <stop offset="68%" stop-color="#FFF1E3"/>
       <stop offset="100%" stop-color="#FFF7EE"/>
     </linearGradient>
     <linearGradient id="lDownStroke" x1="0" y1="162" x2="0" y2="262" gradientUnits="userSpaceOnUse">

@@ -47,7 +47,7 @@ const CAT_SPECS = [
     earInner: '#F9B7B2',
     tailColor: '#EB9645',
     pawTip: '#FFF7EE',
-    pawUpper: '#F4A657',
+    pawUpper: '#FFF1E3',
     noseColor: '#F48B9D',
     blush: '#FF8FA0',
     eyeSclera: '#FFFDF5',
