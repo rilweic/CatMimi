@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="84" viewBox="0 0 88 84" fill="none">
+
+  <!-- Rounded cat paw tip resting on the mouse (wrist opens toward upper-right chest arm) -->
+  <g transform="translate(0, 2)">
+    <path d="M62 24 C50 20 33 24 29 34 C26 42 35 49 47 46 C56 44 63 38 66 31 Z"
+          fill="#47342B"/>
+    <path d="M59 23 C48 21 33 24 29 34 C26 42 35 49 47 46 C54 44 60 40 63 35"
+          stroke="#3B2F2A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M26 14 L18 8 M35 10 L35 2 M45 12 L52 6" stroke="#F0AE4A" stroke-width="2.6" stroke-linecap="round"/>
+
+</svg>

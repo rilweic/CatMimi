@@ -102,12 +102,14 @@ export class ShiftManager {
 
   /**
    * Advance Shift timer and execute Shift Handoff when a brief input pause occurs.
+   * Never interrupts active key/mouse holds (isInputHeld = true).
    * Returns the newly active Cat if a Shift Handoff happened on this tick, else null.
    */
   tick(
     now: number,
     activityState: ActivityState,
     lastInputAt: number,
+    isInputHeld = false,
   ): Cat | null {
     const dt = Math.max(0, now - this.lastTickAt);
     this.lastTickAt = now;
@@ -128,9 +130,10 @@ export class ShiftManager {
       }
     }
 
-    // Execute Shift Handoff only during a natural input pause (never mid-typing)
+    // Execute Shift Handoff only during a natural input pause (never mid-typing or while holding a key!)
     if (
       this.pendingHandoff &&
+      !isInputHeld &&
       activityState !== 'sleeping' &&
       now - lastInputAt >= this.config.handoffPauseMs
     ) {

@@ -1,34 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="300" viewBox="0 0 420 300" fill="none">
+<g transform="translate(30, 0)">
 
-  <path d="M84 104
-           C82 78 84 44 96 34
-           C104 28 118 44 126 56
-           C138 52 154 52 166 56
-           C174 44 188 28 196 34
-           C208 44 210 78 208 104
-           C206 130 182 145 146 145
-           C110 145 86 130 84 104 Z"
-        fill="#F8A95B"/>
-  <path d="M98 46 C94 56 96 68 104 72 C110 66 114 58 114 54 C109 49 103 45 98 46 Z" fill="#F9B4B4"/>
-  <path d="M194 46 C198 56 196 68 188 72 C182 66 178 58 178 54 C183 49 189 45 194 46 Z" fill="#F9B4B4"/>
+  <!-- Pointy expressive cat ears -->
+  <path d="M149 77 L153 40 C153.5 36.5 157.5 35.5 160 38 L180 59 Z"
+        fill="#F4A657" stroke="#3F2D22" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M235 77 L231 40 C230.5 36.5 226.5 35.5 224 38 L204 59 Z"
+        fill="#F4A657" stroke="#3F2D22" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Inner ear tint -->
+  <path d="M155 70 L157 47 L172 62 Z" fill="#F9B7B2" opacity="0.7"/>
+  <path d="M229 70 L227 47 L212 62 Z" fill="#F9B7B2" opacity="0.7"/>
+
+  <!-- Sleek rounded cat head -->
+  <path d="M144 92
+           C144 69 162 56 192 56
+           C222 56 240 69 240 92
+           C240 112 222 124 192 124
+           C162 124 144 112 144 92 Z"
+        fill="#F4A657"/>
+
   
-  <path d="M135 58 Q138 72 135 80" stroke="#D97834" stroke-width="5" stroke-linecap="round"/>
-  <path d="M146 54 Q146 70 146 82" stroke="#D97834" stroke-width="5.5" stroke-linecap="round"/>
-  <path d="M157 58 Q154 72 157 80" stroke="#D97834" stroke-width="5" stroke-linecap="round"/>
-  <path d="M84 102 Q96 105 103 103" stroke="#D97834" stroke-width="4.5" stroke-linecap="round"/>
-  <path d="M86 114 Q97 115 104 113" stroke="#D97834" stroke-width="4" stroke-linecap="round"/>
-  <path d="M208 102 Q196 105 189 103" stroke="#D97834" stroke-width="4.5" stroke-linecap="round"/>
-  <path d="M206 114 Q195 115 188 113" stroke="#D97834" stroke-width="4" stroke-linecap="round"/>
-  <ellipse cx="146" cy="123" rx="26" ry="14" fill="#FFE7C7" opacity="0.9"/>
-  <path d="M84 104
-           C82 78 84 44 96 34
-           C104 28 118 44 126 56
-           C138 52 154 52 166 56
-           C174 44 188 28 196 34
-           C208 44 210 78 208 104
-           C206 124 192 137 172 142"
-        stroke="#3B2C28" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M84 104 C86 124 100 137 120 142"
-        stroke="#3B2C28" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Forehead M tabby stripes & cheeky cream muzzle -->
+  <path d="M180 61 Q183 71 180 78 M192 58 Q192 70 192 79 M204 61 Q201 71 204 78"
+        stroke="#D1702A" stroke-width="4" stroke-linecap="round"/>
+  <path d="M144 88 Q154 90 160 88 M145 97 Q154 98 159 96 M240 88 Q230 90 224 88 M239 97 Q230 98 225 96"
+        stroke="#D1702A" stroke-width="3.2" stroke-linecap="round" opacity="0.8"/>
+  <ellipse cx="192" cy="108" rx="26" ry="15" fill="#FFF6EA"/>
 
+  <!-- Refined head outline (soft neck join at bottom) -->
+  <path d="M144 92
+           C144 69 162 56 192 56
+           C222 56 240 69 240 92
+           C240 109 229 119 216 122"
+        stroke="#3F2D22" stroke-width="2" stroke-linecap="round"/>
+  <path d="M144 92 C144 109 155 119 168 122"
+        stroke="#3F2D22" stroke-width="2" stroke-linecap="round"/>
+
+</g>
 </svg>

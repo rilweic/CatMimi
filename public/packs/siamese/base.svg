@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="300" viewBox="0 0 420 300" fill="none">
+<g transform="translate(30, 0)">
+
+  
+  <defs>
+    <linearGradient id="bodyGrad" x1="192" y1="115" x2="192" y2="236" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EFE1CE"/>
+      <stop offset="82%" stop-color="#EFE1CE"/>
+      <stop offset="100%" stop-color="#E3D1BA"/>
+    </linearGradient>
+    <linearGradient id="hindPawGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EFE1CE"/>
+      <stop offset="55%" stop-color="#7D6050"/>
+      <stop offset="100%" stop-color="#47342B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Subtle shadow under sitting cat -->
+  <ellipse cx="192" cy="238" rx="64" ry="8" fill="#2A201B" opacity="0.11"/>
+
+  <!-- Pear-shaped squatting cat body (tail is rendered dynamically via tailAnchor so it can help type!) -->
+  <path d="M161 104
+           L223 104
+           C231 136 250 180 249 210
+           C248 227 236 236 192 236
+           C148 236 136 227 135 210
+           C134 180 153 136 161 104 Z"
+        fill="url(#bodyGrad)"/>
+
+  <ellipse cx="192" cy="186" rx="34" ry="38" fill="#F6ECE0" opacity="0.55"/>
+
+  <!-- Open-top body outline (only left, bottom, right edges — zero neck seam!) -->
+  <path d="M162 114
+           C153 142 134 182 135 210
+           C136 227 148 236 192 236
+           C236 236 248 227 249 210
+           C250 182 231 142 222 114"
+        stroke="#3B2F2A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Two cute little hind paws peeking out on left & right of bottom -->
+  <ellipse cx="152" cy="233" rx="13" ry="7.5" fill="url(#hindPawGrad)" stroke="#3B2F2A" stroke-width="1.8"/>
+  <ellipse cx="232" cy="233" rx="13" ry="7.5" fill="url(#hindPawGrad)" stroke="#3B2F2A" stroke-width="1.8"/>
+
+</g>
+</svg>

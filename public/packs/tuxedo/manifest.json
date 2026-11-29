@@ -1,17 +1,19 @@
 {
   "schemaVersion": 1,
   "id": "tuxedo",
-  "name": "奥利奥",
-  "description": "穿着白衬衫的小奶牛猫，专注写代码的冷静派",
+  "name": "黑煤（小黑猫）",
+  "description": "顶着金黄大眼珠的小黑猫，戳一下会呆萌懵圈",
   "canvas": {
-    "width": 320,
-    "height": 240
+    "width": 420,
+    "height": 300
   },
   "layers": {
     "base": "base.svg",
+    "keyboard": "keyboard.svg",
     "head": "head.svg",
     "pupils": "pupils.svg",
-    "mousePad": "mouse-pad.svg",
+    "faceOverlay": "face-eyelids.svg",
+    "faceImpatientOverlay": "face-impatient.svg",
     "faceIdle": "face-idle.svg",
     "faceBlink": "face-blink.svg",
     "faceSleeping": "face-sleeping.svg",
@@ -23,42 +25,94 @@
     "mouseBody": "mouse-body.svg",
     "mouseBodyClick": "mouse-body-click.svg",
     "mousePaw": "mouse-paw.svg",
-    "mousePawClick": "mouse-paw-click.svg"
+    "mousePawClick": "mouse-paw-click.svg",
+    "walk1": "walk-1.svg",
+    "walk2": "walk-2.svg"
+  },
+  "bodyLean": {
+    "hipY": 232,
+    "mouseLeanSkew": 0.16,
+    "typingLeanSkew": 0.025
   },
   "headTrack": {
-    "pivotX": 146,
-    "pivotY": 138,
-    "shiftX": 7,
-    "shiftY": 4.5,
-    "maxTiltDeg": 7.5,
-    "eyeRangeX": 4.2,
-    "eyeRangeY": 3.4
+    "pivotX": 222,
+    "pivotY": 118,
+    "shiftX": 4,
+    "shiftY": 3,
+    "maxTiltDeg": 5.5,
+    "eyeRangeX": 5.5,
+    "eyeRangeY": 3.6
+  },
+  "keyboardArea": {
+    "facing": "cat",
+    "topLeftX": 133,
+    "topRightX": 339,
+    "topY": 243,
+    "bottomLeftX": 121,
+    "bottomRightX": 351,
+    "bottomY": 285,
+    "viewerLeftShoulderX": 200,
+    "viewerLeftShoulderY": 168,
+    "viewerRightShoulderX": 244,
+    "viewerRightShoulderY": 168,
+    "highlightColor": "#6EC5B8"
+  },
+  "tailAnchor": {
+    "baseX": 270,
+    "baseY": 221,
+    "restTipX": 346,
+    "restTipY": 185,
+    "strikeTipX": 324,
+    "strikeTipY": 233,
+    "furColor": "#2A2C35",
+    "outlineColor": "#1D1E24",
+    "width": 13,
+    "hasTabbyStripes": false,
+    "stripeColor": "#1E2027"
   },
   "mouseTrack": {
-    "originX": 256,
-    "originY": 174,
-    "rangeX": 22,
-    "rangeY": 13,
+    "side": "left",
+    "originX": 94,
+    "originY": 256,
+    "rangeX": 15,
+    "rangeY": 11,
     "maxTiltDeg": 8,
+    "layerWidth": 88,
+    "layerHeight": 84,
     "armAnchor": {
-      "shoulderX": 196,
-      "shoulderY": 148,
-      "furColor": "#3E424D",
-      "outlineColor": "#3B2C28",
-      "armWidth": 20,
-      "wristOffsetX": -16,
-      "wristOffsetY": -12
+      "shoulderX": 192,
+      "shoulderY": 162,
+      "furColor": "#32343D",
+      "tipColor": "#F7F7FA",
+      "outlineColor": "#1D1E24",
+      "armWidth": 25,
+      "wristOffsetX": 2,
+      "wristOffsetY": -6
     }
   },
   "keyBubbleAnchor": {
-    "x": 148,
-    "y": 20
+    "x": 222,
+    "y": 24
   },
   "keyOverrides": {
     "Enter": {
       "pose": "right_paw",
       "layer": "enter-burst.svg",
       "durationMs": 220
+    }
+  },
+  "petArea": {
+    "head": {
+      "cx": 0.5286,
+      "cy": 0.285,
+      "rx": 0.115,
+      "ry": 0.145
+    },
+    "body": {
+      "cx": 0.5286,
+      "cy": 0.5833,
+      "rx": 0.1405,
+      "ry": 0.2133
     }
   }
 }

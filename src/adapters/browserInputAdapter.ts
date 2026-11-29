@@ -73,8 +73,9 @@ export class BrowserInputAdapter implements InputAdapter {
 
   private onMouseDown = (e: MouseEvent): void => {
     if (!this.listener) return;
-    // Ignore clicks on preview toolbar controls
-    if ((e.target as HTMLElement | null)?.closest('#preview-controls')) {
+    const target = e.target as HTMLElement | null;
+    // Ignore clicks on preview toolbar or directly on the cat stage (handled as Poke / Drag)
+    if (target?.closest('#preview-controls') || target?.closest('#pet-stage')) {
       return;
     }
     const width = Math.max(1, window.innerWidth);

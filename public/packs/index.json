@@ -1,7 +1,7 @@
 {
   "packs": [
+    "siamese",
     "orange-tabby",
-    "calico",
     "tuxedo"
   ]
 }

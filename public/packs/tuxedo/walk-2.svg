@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="300" viewBox="0 0 420 300" fill="none">
+<g transform="translate(30, 0)">
+
+  
+  <defs>
+    <linearGradient id="walkBodyLegGrad" x1="0" y1="114" x2="0" y2="238" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#32343D"/>
+      <stop offset="56%" stop-color="#32343D"/>
+      <stop offset="76%" stop-color="#32343D"/>
+      <stop offset="100%" stop-color="#F7F7FA"/>
+    </linearGradient>
+    <linearGradient id="walkFarLegGrad" x1="0" y1="158" x2="0" y2="238" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#25272F"/>
+      <stop offset="52%" stop-color="#25272F"/>
+      <stop offset="100%" stop-color="#F7F7FA"/>
+    </linearGradient>
+    <radialGradient id="walkSiameseMask" cx="256" cy="100" r="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E2027"/>
+      <stop offset="54%" stop-color="#1E2027" stop-opacity="0.92"/>
+      <stop offset="84%" stop-color="#2D2F38" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#32343D" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Soft ground shadow under walking paws -->
+  <ellipse cx="184" cy="238" rx="74" ry="7" fill="#2A201B" opacity="0.11"/>
+
+  <!-- Tall proud high-curving question-mark tail (matches sitting cat height!) -->
+  <g transform="translate(0, -4)">
+    <path d="M126 154 C92 138 86 84 106 58 C118 42 135 48 129 62 C119 84 114 118 136 136 Z"
+          fill="#2A2C35" stroke="#1D1E24" stroke-width="2" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Far legs behind body -->
+  <path d="M144 166 C134 188 122 208 116 222 C113 228 118 236 127 236 L135 236 C141 236 144 231 144 225 C148 208 156 188 160 166 Z" fill="url(#walkFarLegGrad)" stroke="#1D1E24" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M216 162 C214 188 214 210 214 224 C214 231 219 236 227 236 L235 236 C241 236 244 231 242 225 C239 208 236 186 234 162 Z" fill="url(#walkFarLegGrad)" stroke="#1D1E24" stroke-width="2" stroke-linejoin="round"/>
+
+  <!-- ONE continuous seamless torso + near legs silhouette -->
+  <path d="M122 150
+         C124 118 154 108 194 114
+         C210 116 222 116 232 110
+         L246 138
+         C244 156 238 168 236 176
+         C242 192 250 206 258 214
+         C263 220 258 228 249 228
+         L239 228
+         C232 228 228 223 224 216
+         C218 202 212 186 208 172
+         C188 174 168 174 154 172
+         C158 190 166 206 174 218
+         C178 224 173 231 164 231
+         L154 231
+         C147 231 143 226 140 219
+         C132 202 122 178 122 150 Z" fill="url(#walkBodyLegGrad)" stroke="#1D1E24" stroke-width="2" stroke-linejoin="round"/>
+  
+
+  <!-- Full-scale 3/4 side-profile head facing right (matches sitting head size!) -->
+  <path d="M214 82 L215 44 C215 40 220 39 223 43 L238 66 Z"
+        fill="#2A2C35" stroke="#1D1E24" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M254 80 L259 44 C259.5 40 255 39 252 43 L235 66 Z"
+        fill="#2A2C35" stroke="#1D1E24" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M219 74 L220 52 L231 67 Z" fill="#8C6878" opacity="0.65"/>
+
+  <path d="M204 98
+           C204 72 222 60 245 60
+           C267 60 280 74 280 96
+           C280 118 265 130 242 130
+           C220 130 204 118 204 98 Z"
+        fill="#32343D"/>
+  
+  <!-- Open-neck head outline so head flows smoothly into shoulders -->
+  <path d="M206 106
+           C202 92 206 74 220 65
+           C230 59 248 58 262 65
+           C274 72 280 84 280 96
+           C280 116 266 128 244 130"
+        stroke="#1D1E24" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Full-size big cute 3/4 eyes looking right -->
+  <ellipse cx="247" cy="95" rx="12.5" ry="13" fill="#FFD65A" stroke="#1D1E24" stroke-width="1.7"/>
+  <ellipse cx="270" cy="95" rx="8.2" ry="12.5" fill="#FFD65A" stroke="#1D1E24" stroke-width="1.7"/>
+  <ellipse cx="250.5" cy="95.5" rx="6.2" ry="8.4" fill="#17171B"/>
+  <ellipse cx="272.2" cy="95.5" rx="4.2" ry="8" fill="#17171B"/>
+  <circle cx="248" cy="91" r="2.6" fill="#FFFFFF"/>
+  <circle cx="252.5" cy="98" r="1.3" fill="#FFFFFF"/>
+  <circle cx="270.8" cy="91" r="2" fill="#FFFFFF"/>
+
+  <!-- Soft blush, tiny side nose & whiskers -->
+  <ellipse cx="234" cy="110" rx="8" ry="4.5" fill="#FF8AA8" opacity="0.68"/>
+  <path d="M273 106 L279 108 L274 111 Z" fill="#F39BAE"/>
+  <path d="M214 107 L235 109 M213 114 L234 114 M216 121 L235 119"
+        stroke="#7D8294" stroke-width="1.8" stroke-linecap="round"/>
+
+</g>
+</svg>

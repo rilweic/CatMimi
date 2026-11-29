@@ -1,13 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="88" height="84" viewBox="0 0 88 84" fill="none">
 
-  <!-- Cute rounded mitten paw resting on mouse; open wrist merges smoothly with dynamic arm -->
-  <g transform="translate(0, 2.5)">
-    <path d="M22 20 C32 16 48 20 53 30 C57 39 48 47 36 44 C26 42 20 35 17 28 Z"
-          fill="#FFE7C7"/>
-    <path d="M24 20 C35 17 48 20 53 30 C57 39 48 47 36 44 C28 42 23 38 19 32"
-          stroke="#3B2C28" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M40 41 L44 36 M46 37 L50 32" stroke="#3B2C28" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Rounded cat paw tip resting on the mouse (wrist opens toward upper-right chest arm) -->
+  <g transform="translate(0, 2)">
+    <path d="M62 24 C50 20 33 24 29 34 C26 42 35 49 47 46 C56 44 63 38 66 31 Z"
+          fill="#FFF7EE"/>
+    <path d="M59 23 C48 21 33 24 29 34 C26 42 35 49 47 46 C54 44 60 40 63 35"
+          stroke="#3F2D22" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <path d="M31 12 L24 5 M39 8 L39 -1 M48 10 L54 4" stroke="#FF9E6D" stroke-width="3" stroke-linecap="round"/>
+  <path d="M26 14 L18 8 M35 10 L35 2 M45 12 L52 6" stroke="#F08A5D" stroke-width="2.6" stroke-linecap="round"/>
 
 </svg>

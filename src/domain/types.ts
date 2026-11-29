@@ -1,5 +1,7 @@
 export type ActivityState = 'working' | 'idle' | 'sleeping';
 
+export type IdleAction = 'none' | 'yarn_ball' | 'stretch' | 'groom' | 'nap_nod';
+
 export type HandZone = 'left' | 'right' | 'both';
 
 export type BuiltinPose =
@@ -11,7 +13,8 @@ export type BuiltinPose =
   | 'mouse_track'
   | 'mouse_click'
   | 'sleeping'
-  | 'poke';
+  | 'poke'
+  | 'petting';
 
 export type Pose = BuiltinPose | (string & {});
 
@@ -34,6 +37,13 @@ export interface MousePosition {
   x: number;
   /** Normalized vertical screen coordinate in [0, 1]. */
   y: number;
+}
+
+export interface KeyTargetPosition {
+  /** Normalized horizontal coordinate on the keyboard in viewer space [0 = viewer left, 1 = viewer right]. */
+  col: number;
+  /** Normalized depth coordinate on the keyboard [0 = closest to cat (Space row), 1 = closest to viewer (Number row)]. */
+  row: number;
 }
 
 export type InputEvent =
@@ -69,12 +79,22 @@ export type InputEvent =
   | {
       type: 'poke';
       timestamp: number;
+    }
+  | {
+      type: 'pet';
+      /** Stroke intensity in [0, 1]. */
+      intensity: number;
+      position: MousePosition;
+      timestamp: number;
     };
 
 export interface CatPackLayers {
   base: string;
+  keyboard?: string;
   head?: string;
   pupils?: string;
+  faceOverlay?: string;
+  faceImpatientOverlay?: string;
   faceIdle: string;
   faceBlink: string;
   faceSleeping: string;
@@ -88,6 +108,8 @@ export interface CatPackLayers {
   mouseBodyClick?: string;
   mousePaw: string;
   mousePawClick: string;
+  walk1?: string;
+  walk2?: string;
 }
 
 export interface HeadTrackSpec {
@@ -104,6 +126,7 @@ export interface MouseArmAnchor {
   shoulderX: number;
   shoulderY: number;
   furColor: string;
+  tipColor?: string;
   outlineColor: string;
   armWidth: number;
   wristOffsetX: number;
@@ -111,11 +134,15 @@ export interface MouseArmAnchor {
 }
 
 export interface MouseTrackSpec {
+  side?: 'left' | 'right';
   originX: number;
   originY: number;
   rangeX: number;
   rangeY: number;
   maxTiltDeg: number;
+  /** Explicit logical draw size for mouseBody / mousePaw layers (avoids pixel-dimension guessing). */
+  layerWidth?: number;
+  layerHeight?: number;
   armAnchor?: MouseArmAnchor;
 }
 
@@ -123,6 +150,56 @@ export interface KeyOverrideSpec {
   pose: Pose;
   layer?: string;
   durationMs?: number;
+}
+
+export interface BodyLeanSpec {
+  hipY: number;
+  mouseLeanSkew: number;
+  typingLeanSkew: number;
+}
+
+export interface KeyboardAreaSpec {
+  /** Whether the keyboard faces the cat (mirrored L/R from viewer's perspective). */
+  facing: 'cat' | 'viewer';
+  topLeftX: number;
+  topRightX: number;
+  topY: number;
+  bottomLeftX: number;
+  bottomRightX: number;
+  bottomY: number;
+  viewerLeftShoulderX: number;
+  viewerLeftShoulderY: number;
+  viewerRightShoulderX: number;
+  viewerRightShoulderY: number;
+  highlightColor: string;
+}
+
+export interface TailAnchorSpec {
+  baseX: number;
+  baseY: number;
+  restTipX: number;
+  restTipY: number;
+  strikeTipX: number;
+  strikeTipY: number;
+  furColor: string;
+  outlineColor: string;
+  width: number;
+  hasTabbyStripes?: boolean;
+  stripeColor?: string;
+}
+
+/** Elliptical hit zone in normalized canvas space (0..1 of canvas width / height). */
+export interface PetEllipse {
+  cx: number;
+  cy: number;
+  rx: number;
+  ry: number;
+}
+
+/** Where Petting strokes and Poke taps land on the cat art. */
+export interface PetAreaSpec {
+  head: PetEllipse;
+  body: PetEllipse;
 }
 
 export interface CatPackManifest {
@@ -135,7 +212,11 @@ export interface CatPackManifest {
     height: number;
   };
   layers: CatPackLayers;
+  bodyLean?: BodyLeanSpec;
   headTrack?: HeadTrackSpec;
+  petArea?: PetAreaSpec;
+  keyboardArea?: KeyboardAreaSpec;
+  tailAnchor?: TailAnchorSpec;
   mouseTrack: MouseTrackSpec;
   keyBubbleAnchor: {
     x: number;

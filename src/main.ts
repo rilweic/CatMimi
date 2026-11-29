@@ -1,5 +1,6 @@
 import './styles.css';
 import { BrowserInputAdapter } from './adapters/browserInputAdapter';
+import { TauriInputAdapter } from './adapters/tauriInputAdapter';
 import { CatPetApp } from './app';
 import { loadBuiltInRoster } from './packs/packLoader';
 
@@ -22,7 +23,7 @@ async function bootstrap(): Promise<void> {
     throw new Error('未能加载任何可用的 Cat Pack。');
   }
 
-  const adapter = new BrowserInputAdapter();
+  const adapter = isTauri ? new TauriInputAdapter() : new BrowserInputAdapter();
   const app = new CatPetApp({
     stageEl,
     canvasEl,

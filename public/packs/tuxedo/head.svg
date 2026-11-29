@@ -1,27 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="320" height="240" viewBox="0 0 320 240" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="300" viewBox="0 0 420 300" fill="none">
+<g transform="translate(30, 0)">
 
-  <path d="M84 104
-           C82 78 84 44 96 34
-           C104 28 118 44 126 56
-           C138 52 154 52 166 56
-           C174 44 188 28 196 34
-           C208 44 210 78 208 104
-           C206 130 182 145 146 145
-           C110 145 86 130 84 104 Z"
-        fill="#3E424D"/>
-  <path d="M98 46 C94 56 96 68 104 72 C110 66 114 58 114 54 C109 49 103 45 98 46 Z" fill="#E9A7B2"/>
-  <path d="M194 46 C198 56 196 68 188 72 C182 66 178 58 178 54 C183 49 189 45 194 46 Z" fill="#E9A7B2"/>
+  <!-- Pointy expressive cat ears -->
+  <path d="M149 77 L153 40 C153.5 36.5 157.5 35.5 160 38 L180 59 Z"
+        fill="#2A2C35" stroke="#1D1E24" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M235 77 L231 40 C230.5 36.5 226.5 35.5 224 38 L204 59 Z"
+        fill="#2A2C35" stroke="#1D1E24" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Inner ear tint -->
+  <path d="M155 70 L157 47 L172 62 Z" fill="#8C6878" opacity="0.7"/>
+  <path d="M229 70 L227 47 L212 62 Z" fill="#8C6878" opacity="0.7"/>
+
+  <!-- Sleek rounded cat head -->
+  <path d="M144 92
+           C144 69 162 56 192 56
+           C222 56 240 69 240 92
+           C240 112 222 124 192 124
+           C162 124 144 112 144 92 Z"
+        fill="#32343D"/>
+
   
-  <path d="M146 103 C133 114 118 117 104 126 C113 139 129 144 146 144 C163 144 179 139 188 126 C174 117 159 114 146 103 Z" fill="#FFFFFF"/>
-  <path d="M84 104
-           C82 78 84 44 96 34
-           C104 28 118 44 126 56
-           C138 52 154 52 166 56
-           C174 44 188 28 196 34
-           C208 44 210 78 208 104
-           C206 124 192 137 172 142"
-        stroke="#3B2C28" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M84 104 C86 124 100 137 120 142"
-        stroke="#3B2C28" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Subtle silky head sheen & tiny white chin spot -->
+  <path d="M168 66 Q192 58 214 66" stroke="#505463" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+  <ellipse cx="192" cy="116" rx="13" ry="6.5" fill="#F2F3F7" opacity="0.9"/>
 
+  <!-- Refined head outline (soft neck join at bottom) -->
+  <path d="M144 92
+           C144 69 162 56 192 56
+           C222 56 240 69 240 92
+           C240 109 229 119 216 122"
+        stroke="#1D1E24" stroke-width="2" stroke-linecap="round"/>
+  <path d="M144 92 C144 109 155 119 168 122"
+        stroke="#1D1E24" stroke-width="2" stroke-linecap="round"/>
+
+</g>
 </svg>

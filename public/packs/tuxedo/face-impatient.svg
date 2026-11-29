@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="300" viewBox="0 0 420 300" fill="none">
+<g transform="translate(30, 0)">
+
+  <defs>
+    <clipPath id="impL"><ellipse cx="173" cy="86" rx="14" ry="13"/></clipPath>
+    <clipPath id="impR"><ellipse cx="211" cy="86" rx="14" ry="13"/></clipPath>
+  </defs>
+  <g clip-path="url(#impL)">
+    <path d="M156 71 L190 83 L190 68 L156 68 Z" fill="#32343D"/>
+    <path d="M158 72 L188 83" stroke="#1D1E24" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+  <g clip-path="url(#impR)">
+    <path d="M228 71 L194 83 L194 68 L228 68 Z" fill="#32343D"/>
+    <path d="M226 72 L196 83" stroke="#1D1E24" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+  <ellipse cx="173" cy="86" rx="13.5" ry="12.5" stroke="#1D1E24" stroke-width="1.7"/>
+  <ellipse cx="211" cy="86" rx="13.5" ry="12.5" stroke="#1D1E24" stroke-width="1.7"/>
+  <!-- Cute red anime anger mark (💢) near upper-left forehead/ear -->
+  <g transform="translate(141, 56)">
+    <path d="M-9 -3 Q-4 -2 -3 -9 M3 -9 Q4 -2 9 -3 M9 3 Q4 2 3 9 M-3 9 Q-4 2 -9 3"
+          stroke="#1D1E24" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-9 -3 Q-4 -2 -3 -9 M3 -9 Q4 -2 9 -3 M9 3 Q4 2 3 9 M-3 9 Q-4 2 -9 3"
+          stroke="#EF4D44" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+</g>
+</svg>

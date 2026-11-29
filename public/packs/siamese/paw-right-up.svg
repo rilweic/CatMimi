@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="300" viewBox="0 0 420 300" fill="none">
+<g transform="translate(30, 0)">
+
+  
+  <defs>
+    <linearGradient id="rUp" x1="0" y1="162" x2="0" y2="242" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EFE1CE" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#EFE1CE"/>
+      <stop offset="68%" stop-color="#7D6050"/>
+      <stop offset="100%" stop-color="#47342B"/>
+    </linearGradient>
+    <linearGradient id="rUpStroke" x1="0" y1="162" x2="0" y2="242" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B2F2A" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#3B2F2A" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#3B2F2A" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <!-- Plump right front leg resting cleanly in front of tummy with cute paw mitten & toe clefts -->
+  <path d="M202 164 L200 225 C198 234 204 241 213 241 C222 241 228 234 226 225 L228 164 Z"
+        fill="url(#rUp)"/>
+  <path d="M202 168 L200 225 C198 234 204 241 213 241 C222 241 228 234 226 225 L228 168"
+        stroke="url(#rUpStroke)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M209 240 L209 234 M217 240 L217 234" stroke="#3B2F2A" stroke-width="1.5" stroke-linecap="round" opacity="0.65"/>
+
+</g>
+</svg>

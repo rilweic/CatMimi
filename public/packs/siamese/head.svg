@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="300" viewBox="0 0 420 300" fill="none">
+<g transform="translate(30, 0)">
+
+  <!-- Pointy expressive cat ears -->
+  <path d="M149 77 L153 40 C153.5 36.5 157.5 35.5 160 38 L180 59 Z"
+        fill="#44322A" stroke="#3B2F2A" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M235 77 L231 40 C230.5 36.5 226.5 35.5 224 38 L204 59 Z"
+        fill="#44322A" stroke="#3B2F2A" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Inner ear tint -->
+  <path d="M155 70 L157 47 L172 62 Z" fill="#8F6A62" opacity="0.7"/>
+  <path d="M229 70 L227 47 L212 62 Z" fill="#8F6A62" opacity="0.7"/>
+
+  <!-- Sleek rounded cat head -->
+  <path d="M144 92
+           C144 69 162 56 192 56
+           C222 56 240 69 240 92
+           C240 112 222 124 192 124
+           C162 124 144 112 144 92 Z"
+        fill="#EFE1CE"/>
+
+  
+  <defs>
+    <radialGradient id="siameseMask" cx="192" cy="95" r="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#47342B"/>
+      <stop offset="56%" stop-color="#47342B" stop-opacity="0.92"/>
+      <stop offset="82%" stop-color="#7D6050" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#EFE1CE" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- Iconic soft smoky Siamese face mask -->
+  <ellipse cx="192" cy="94" rx="44" ry="30" fill="url(#siameseMask)"/>
+
+  <!-- Refined head outline (soft neck join at bottom) -->
+  <path d="M144 92
+           C144 69 162 56 192 56
+           C222 56 240 69 240 92
+           C240 109 229 119 216 122"
+        stroke="#3B2F2A" stroke-width="2" stroke-linecap="round"/>
+  <path d="M144 92 C144 109 155 119 168 122"
+        stroke="#3B2F2A" stroke-width="2" stroke-linecap="round"/>
+
+</g>
+</svg>

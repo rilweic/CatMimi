@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="300" viewBox="0 0 420 300" fill="none">
+<g transform="translate(30, 0)">
+
+  
+  <defs>
+    <linearGradient id="lDown" x1="0" y1="162" x2="0" y2="262" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EFE1CE" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#EFE1CE"/>
+      <stop offset="68%" stop-color="#7D6050"/>
+      <stop offset="100%" stop-color="#47342B"/>
+    </linearGradient>
+    <linearGradient id="lDownStroke" x1="0" y1="162" x2="0" y2="262" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B2F2A" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#3B2F2A" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#3B2F2A" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <!-- Left front leg reaching down onto left keys with rounded kitten paw -->
+  <path d="M156 164 C153 192 146 225 144 246 C141.5 255 148 262 157 262 C166 262 173 255 171 246 C174 225 178 192 182 164 Z"
+        fill="url(#lDown)"/>
+  <path d="M156 168 C153 194 146 225 144 246 C141.5 255 148 262 157 262 C166 262 173 255 171 246 C174 225 178 194 182 168"
+        stroke="url(#lDownStroke)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M153 261 L153.5 255 M161 261 L160.5 255" stroke="#3B2F2A" stroke-width="1.5" stroke-linecap="round" opacity="0.65"/>
+  <path d="M135 253 L128 249 M136 261 L128 262" stroke="#F0AE4A" stroke-width="2.6" stroke-linecap="round"/>
+
+</g>
+</svg>

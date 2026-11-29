@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="300" viewBox="0 0 420 300" fill="none">
+<g transform="translate(30, 0)">
+
+  <!-- Glossy watery cute pupils with twin sparkles (tracks cursor smoothly!) -->
+  <ellipse cx="173" cy="86.5" rx="6.8" ry="8.4" fill="#1C1715"/>
+  <ellipse cx="211" cy="86.5" rx="6.8" ry="8.4" fill="#1C1715"/>
+  <circle cx="170.2" cy="82.5" r="2.8" fill="#FFFFFF"/>
+  <circle cx="175.4" cy="89.5" r="1.4" fill="#FFFFFF"/>
+  <circle cx="208.2" cy="82.5" r="2.8" fill="#FFFFFF"/>
+  <circle cx="213.4" cy="89.5" r="1.4" fill="#FFFFFF"/>
+
+</g>
+</svg>

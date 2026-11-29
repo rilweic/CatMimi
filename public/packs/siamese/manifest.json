@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "id": "siamese",
+  "name": "煤球（暹罗）",
+  "description": "蓝眼睛软萌小暹罗，戳一下会害羞冒爱心",
+  "canvas": {
+    "width": 420,
+    "height": 300
+  },
+  "layers": {
+    "base": "base.svg",
+    "keyboard": "keyboard.svg",
+    "head": "head.svg",
+    "pupils": "pupils.svg",
+    "faceOverlay": "face-eyelids.svg",
+    "faceImpatientOverlay": "face-impatient.svg",
+    "faceIdle": "face-idle.svg",
+    "faceBlink": "face-blink.svg",
+    "faceSleeping": "face-sleeping.svg",
+    "facePoke": "face-poke.svg",
+    "pawLeftUp": "paw-left-up.svg",
+    "pawLeftDown": "paw-left-down.svg",
+    "pawRightUp": "paw-right-up.svg",
+    "pawRightDown": "paw-right-down.svg",
+    "mouseBody": "mouse-body.svg",
+    "mouseBodyClick": "mouse-body-click.svg",
+    "mousePaw": "mouse-paw.svg",
+    "mousePawClick": "mouse-paw-click.svg",
+    "walk1": "walk-1.svg",
+    "walk2": "walk-2.svg"
+  },
+  "bodyLean": {
+    "hipY": 232,
+    "mouseLeanSkew": 0.16,
+    "typingLeanSkew": 0.025
+  },
+  "headTrack": {
+    "pivotX": 222,
+    "pivotY": 118,
+    "shiftX": 4,
+    "shiftY": 3,
+    "maxTiltDeg": 5.5,
+    "eyeRangeX": 5.5,
+    "eyeRangeY": 3.6
+  },
+  "keyboardArea": {
+    "facing": "cat",
+    "topLeftX": 133,
+    "topRightX": 339,
+    "topY": 243,
+    "bottomLeftX": 121,
+    "bottomRightX": 351,
+    "bottomY": 285,
+    "viewerLeftShoulderX": 200,
+    "viewerLeftShoulderY": 168,
+    "viewerRightShoulderX": 244,
+    "viewerRightShoulderY": 168,
+    "highlightColor": "#F0AE4A"
+  },
+  "tailAnchor": {
+    "baseX": 270,
+    "baseY": 221,
+    "restTipX": 346,
+    "restTipY": 185,
+    "strikeTipX": 324,
+    "strikeTipY": 233,
+    "furColor": "#44322A",
+    "outlineColor": "#3B2F2A",
+    "width": 13,
+    "hasTabbyStripes": false,
+    "stripeColor": "#47342B"
+  },
+  "mouseTrack": {
+    "side": "left",
+    "originX": 94,
+    "originY": 256,
+    "rangeX": 15,
+    "rangeY": 11,
+    "maxTiltDeg": 8,
+    "layerWidth": 88,
+    "layerHeight": 84,
+    "armAnchor": {
+      "shoulderX": 192,
+      "shoulderY": 162,
+      "furColor": "#EFE1CE",
+      "tipColor": "#47342B",
+      "outlineColor": "#3B2F2A",
+      "armWidth": 25,
+      "wristOffsetX": 2,
+      "wristOffsetY": -6
+    }
+  },
+  "keyBubbleAnchor": {
+    "x": 222,
+    "y": 24
+  },
+  "keyOverrides": {
+    "Enter": {
+      "pose": "right_paw",
+      "layer": "enter-burst.svg",
+      "durationMs": 220
+    }
+  },
+  "petArea": {
+    "head": {
+      "cx": 0.5286,
+      "cy": 0.285,
+      "rx": 0.115,
+      "ry": 0.145
+    },
+    "body": {
+      "cx": 0.5286,
+      "cy": 0.5833,
+      "rx": 0.1405,
+      "ry": 0.2133
+    }
+  }
+}

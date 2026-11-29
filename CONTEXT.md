@@ -41,12 +41,20 @@ Active Cat 响应当前键盘分区、鼠标轨迹或空闲信号所呈现的具
 _Avoid_: Frame, Sprite, Action
 
 **Key Bubble**:
-在 Active Cat 上方短暂弹出的按键提示，按当前可见模式展示被按下的键名或组合键。
+在键盘对应键位上方短暂弹出的按键提示，按当前可见模式展示被按下的键名或组合键。
 _Avoid_: Keycap, Tooltip, OSD, Toast
 
 **Secure Input Suppression**:
 当系统处于密码或敏感输入上下文时，自动阻止真实按键字符显示在 Key Bubble 中，同时保留拍爪动画的隐私保护规则。
 _Avoid_: Privacy filter, Password mode
+
+**Impatient**:
+在极短时间窗口内连续敲击过多按键时触发的焦躁反馈：尾巴有节奏地敲击键盘并换上不耐烦的表情；只是短时视觉表现，不改变 Activity State，也不计入 Shift。
+_Avoid_: Angry, Stress, Rage
+
+**Idle Micro-action**:
+Idle 状态下周期性播放的自娱小动作（玩毛线球、伸懒腰、舔爪、打盹点头），仅影响视觉表现，不改变 Activity State。
+_Avoid_: Random animation, Filler, Bonus pose
 
 ### Interaction
 
@@ -55,5 +63,9 @@ _Avoid_: Privacy filter, Password mode
 _Avoid_: Ghost mode, Lock mode, Passive mode
 
 **Poke**:
-在非 Click-Through Mode 下单击（非拖拽）Active Cat 触发的短暂轻互动反馈；会唤醒 Sleeping 状态的猫，但不抢占前台应用焦点，也不计入 Shift。
-_Avoid_: Tap, Click interaction, Petting
+在非 Click-Through Mode 下单击（非拖拽）Active Cat 触发的短暂轻互动反馈（各猫独有表情）；会唤醒 Sleeping 状态的猫，但不抢占前台应用焦点，也不计入 Shift。
+_Avoid_: Tap, Click interaction
+
+**Petting**:
+在非 Click-Through Mode 下用光标在 Active Cat 头部或身上来回轻抚触发的持续安抚互动：猫咪闭眼享受、伴随轻柔呼噜震动与爱心飘浮并播放柔和呼噜声（可静音）；会唤醒 Sleeping 状态的猫，不抢占焦点，也不计入 Shift。
+_Avoid_: Rubbing, Stroking, Hover mode

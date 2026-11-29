@@ -7,6 +7,8 @@ export interface KeyBubbleItem {
   createdAt: number;
   expiresAt: number;
   isShortcut: boolean;
+  /** Horizontal key position on keyboard in viewer space [0..1], used to pop the bubble right above the key. */
+  anchorCol: number | null;
 }
 
 export interface KeyBubbleConfig {
@@ -54,6 +56,10 @@ export class KeyBubbleEngine {
     }
   }
 
+  clear(): void {
+    this.items = [];
+  }
+
   isPrivacyMuted(): boolean {
     return this.privacyMuted;
   }
@@ -64,9 +70,11 @@ export class KeyBubbleEngine {
     modifiers: ModifierFlags;
     isSecureInput: boolean;
     timestamp: number;
+    anchorCol?: number;
   }): KeyBubbleItem | null {
-    // Secure Input Suppression & Privacy Mute always win
+    // Secure Input Suppression & Privacy Mute immediately clear lingering bubbles and block new ones
     if (params.isSecureInput || this.privacyMuted) {
+      this.items = [];
       return null;
     }
 
@@ -93,6 +101,7 @@ export class KeyBubbleEngine {
       createdAt: params.timestamp,
       expiresAt: params.timestamp + this.config.lifetimeMs,
       isShortcut: shortcutOrFn,
+      anchorCol: params.anchorCol ?? null,
     };
 
     this.items.push(item);

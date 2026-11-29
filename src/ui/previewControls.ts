@@ -5,6 +5,7 @@ import type {
   KeyBubbleMode,
   ShiftPolicy,
 } from '../domain/types';
+import { DEFAULT_SCALE, SCALE_MAX, SCALE_MIN } from '../domain/limits';
 
 export interface PreviewControllerCallbacks {
   onSelectCat: (catId: string) => void;
@@ -16,6 +17,7 @@ export interface PreviewControllerCallbacks {
   onClickThroughChange: (enabled: boolean) => void;
   onScaleChange: (scale: number) => void;
   onOpacityChange: (opacity: number) => void;
+  onPurrSoundChange: (enabled: boolean) => void;
   onForceSleep: () => void;
 }
 
@@ -26,6 +28,7 @@ export interface PreviewStatusUpdate {
   pendingHandoff: boolean;
   shiftProgressText: string;
   clickThrough: boolean;
+  scale: number;
 }
 
 export class PreviewControls {
@@ -34,6 +37,8 @@ export class PreviewControls {
   private shiftBadge!: HTMLElement;
   private catButtons = new Map<string, HTMLButtonElement>();
   private clickThroughCheckbox!: HTMLInputElement;
+  private scaleSlider!: HTMLInputElement;
+  private scaleReadout!: HTMLSpanElement;
 
   constructor(
     root: HTMLElement,
@@ -56,6 +61,11 @@ export class PreviewControls {
       btn.classList.toggle('is-active', id === status.activeCatId);
     }
     this.clickThroughCheckbox.checked = status.clickThrough;
+    const pct = Math.round(status.scale * 100);
+    if (document.activeElement !== this.scaleSlider) {
+      this.scaleSlider.value = String(status.scale);
+    }
+    this.scaleReadout.textContent = `大小 ${pct}%`;
   }
 
   private render(
@@ -74,7 +84,7 @@ export class PreviewControls {
     header.innerHTML = `
       <div class="preview-title">
         <strong>Cat Pet · 前端预览控制台</strong>
-        <span class="preview-hint">直接敲键盘 / 移动鼠标 / 单击戳猫 / 按住拖动 / 右键切菜单</span>
+        <span class="preview-hint">敲键盘 / 晃鼠标 / 来回摸猫头听呼噜声 / 单击戳猫 / 按住拖动 / 右键切菜单</span>
       </div>
       <div class="preview-badges">
         <span class="badge" id="status-badge">IDLE</span>
@@ -186,17 +196,30 @@ export class PreviewControls {
     );
     this.clickThroughCheckbox = ct.input;
 
-    const scaleSelect = document.createElement('select');
-    scaleSelect.className = 'control-select control-compact';
-    scaleSelect.innerHTML = `
-      <option value="0.75">75%</option>
-      <option value="1" selected>100%</option>
-      <option value="1.25">125%</option>
-      <option value="1.5">150%</option>
-    `;
-    scaleSelect.addEventListener('change', () =>
-      cb.onScaleChange(Number(scaleSelect.value)),
+    const purrToggle = this.makeCheckbox('抚摸呼噜声', (checked) =>
+      cb.onPurrSoundChange(checked),
     );
+    purrToggle.input.checked = true;
+
+    const scaleWrap = document.createElement('label');
+    scaleWrap.className = 'toggle-label';
+    const scaleReadout = document.createElement('span');
+    scaleReadout.textContent = `大小 ${DEFAULT_SCALE * 100}%`;
+    const scaleSlider = document.createElement('input');
+    scaleSlider.type = 'range';
+    scaleSlider.min = String(SCALE_MIN);
+    scaleSlider.max = String(SCALE_MAX);
+    scaleSlider.step = '0.05';
+    scaleSlider.value = String(DEFAULT_SCALE);
+    scaleSlider.title = `整体缩放 (${SCALE_MIN * 100}% - ${SCALE_MAX * 100}%)`;
+    scaleSlider.addEventListener('input', () => {
+      const val = Number(scaleSlider.value);
+      scaleReadout.textContent = `大小 ${Math.round(val * 100)}%`;
+      cb.onScaleChange(val);
+    });
+    scaleWrap.append(scaleReadout, scaleSlider);
+    this.scaleSlider = scaleSlider;
+    this.scaleReadout = scaleReadout;
 
     const opacitySlider = document.createElement('input');
     opacitySlider.type = 'range';
@@ -215,7 +238,7 @@ export class PreviewControls {
     sleepBtn.textContent = '模拟打盹 Zzz';
     sleepBtn.addEventListener('click', () => cb.onForceSleep());
 
-    displayRow.append(ct.label, scaleSelect, opacitySlider, sleepBtn);
+    displayRow.append(ct.label, purrToggle.label, scaleWrap, opacitySlider, sleepBtn);
     displayGroup.appendChild(displayRow);
     grid.appendChild(displayGroup);
 

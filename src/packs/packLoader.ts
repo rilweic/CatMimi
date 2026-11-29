@@ -81,6 +81,23 @@ export function validateCatPackManifest(raw: unknown): ManifestValidationResult 
     return { ok: false, reason: 'keyBubbleAnchor 配置不完整' };
   }
 
+  if (obj.petArea !== undefined && obj.petArea !== null) {
+    const petArea = obj.petArea as Record<string, unknown>;
+    for (const zone of ['head', 'body'] as const) {
+      const ellipse = petArea[zone] as Record<string, unknown> | undefined;
+      if (
+        !ellipse ||
+        [ellipse.cx, ellipse.cy, ellipse.rx, ellipse.ry].some(
+          (value) => typeof value !== 'number' || !Number.isFinite(value),
+        ) ||
+        (ellipse.rx as number) <= 0 ||
+        (ellipse.ry as number) <= 0
+      ) {
+        return { ok: false, reason: `petArea.${zone} 必须包含正的 cx/cy/rx/ry` };
+      }
+    }
+  }
+
   return { ok: true, manifest: raw as CatPackManifest };
 }
 
