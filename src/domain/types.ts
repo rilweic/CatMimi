@@ -58,6 +58,8 @@ export type InputEvent =
   | {
       type: 'key_up';
       code: string;
+      /** True when the key was released while secure input was (still) active. */
+      isSecureInput?: boolean;
       timestamp: number;
     }
   | {

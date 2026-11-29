@@ -85,15 +85,26 @@ export function validateCatPackManifest(raw: unknown): ManifestValidationResult 
     const petArea = obj.petArea as Record<string, unknown>;
     for (const zone of ['head', 'body'] as const) {
       const ellipse = petArea[zone] as Record<string, unknown> | undefined;
+      const values = ellipse
+        ? [ellipse.cx, ellipse.cy, ellipse.rx, ellipse.ry]
+        : [];
       if (
         !ellipse ||
-        [ellipse.cx, ellipse.cy, ellipse.rx, ellipse.ry].some(
+        values.some(
           (value) => typeof value !== 'number' || !Number.isFinite(value),
         ) ||
         (ellipse.rx as number) <= 0 ||
         (ellipse.ry as number) <= 0
       ) {
         return { ok: false, reason: `petArea.${zone} 必须包含正的 cx/cy/rx/ry` };
+      }
+      // Pet areas are normalized to the 420×300 canvas (types.ts), so out-of-range numbers
+      // mean the pack author pasted pixel coordinates.
+      if (values.some((value) => (value as number) < 0 || (value as number) > 1)) {
+        return {
+          ok: false,
+          reason: `petArea.${zone} 的 cx/cy/rx/ry 必须是 0..1 的归一化坐标`,
+        };
       }
     }
   }

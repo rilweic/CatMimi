@@ -66,6 +66,8 @@ export class CatPetApp {
   private lastPetClientY: number | null = null;
   private lastPetMoveAt = 0;
   private petRubAccum = 0;
+  private petLastDirX = 0;
+  private petReversals = 0;
   private lastPokeAt = 0;
   private contextMenuEl: HTMLElement | null = null;
   private permissionBannerEl: HTMLElement | null = null;
@@ -251,6 +253,10 @@ export class CatPetApp {
         timestamp: event.timestamp,
         anchorCol: resolveKeyTarget(event.code).col,
       });
+    } else if (event.type === 'key_up' && event.isSecureInput) {
+      // Focus can move into a password field while a key is held; clear the stale bubbles on
+      // release instead of waiting for the next key_down.
+      this.keyBubbleEngine.clear();
     }
   }
 
@@ -386,6 +392,8 @@ export class CatPetApp {
       this.lastPetClientX = null;
       this.lastPetClientY = null;
       this.petRubAccum = 0;
+      this.petReversals = 0;
+      this.petLastDirX = 0;
     });
 
     const endPointer = (e: PointerEvent) => {
@@ -402,6 +410,8 @@ export class CatPetApp {
       if (!wasDragging && this.isPointerOnCat(e)) {
         const now = performance.now();
         this.petRubAccum = 0;
+        this.petReversals = 0;
+        this.petLastDirX = 0;
         this.lastPetClientX = null;
         this.lastPetClientY = null;
         if (now - this.lastPokeAt <= 550) {
@@ -466,7 +476,7 @@ export class CatPetApp {
     // Quick overall scale presets (50% ~ 150%) right inside context menu
     const sizeRow = document.createElement('div');
     sizeRow.className = 'ctx-size-row';
-    for (const preset of [0.5, 0.75, 1, 1.25, 1.5]) {
+    for (const preset of [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2]) {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className =
@@ -533,6 +543,8 @@ export class CatPetApp {
       this.lastPetClientX = null;
       this.lastPetClientY = null;
       this.petRubAccum *= 0.5;
+      this.petReversals = 0;
+      this.petLastDirX = 0;
       return;
     }
 
@@ -541,12 +553,24 @@ export class CatPetApp {
       const dt = now - this.lastPetMoveAt;
       if (dt > 550) {
         this.petRubAccum = 0;
+        this.petReversals = 0;
+        this.petLastDirX = 0;
       } else {
+        const dx = e.clientX - this.lastPetClientX;
         const dist = Math.hypot(
-          e.clientX - this.lastPetClientX,
+          dx,
           e.clientY - this.lastPetClientY,
         );
         this.petRubAccum = Math.min(140, this.petRubAccum * 0.94 + dist);
+        // CONTEXT: Petting is a *back-and-forth* stroke. Count horizontal direction changes so a
+        // single one-way swipe across the cat no longer triggers purring.
+        if (Math.abs(dx) >= 1.5) {
+          const dir = Math.sign(dx);
+          if (this.petLastDirX !== 0 && dir !== this.petLastDirX) {
+            this.petReversals = Math.min(10, this.petReversals + 1);
+          }
+          this.petLastDirX = dir;
+        }
       }
     }
 
@@ -554,8 +578,8 @@ export class CatPetApp {
     this.lastPetClientY = e.clientY;
     this.lastPetMoveAt = now;
 
-    // Responsive gentle wiggle (~12px) anywhere on head or body starts Petting + Purr!
-    if (this.petRubAccum >= 12) {
+    // Responsive gentle wiggle (~12px with at least one direction change) starts Petting + Purr!
+    if (this.petRubAccum >= 12 && this.petReversals >= 1) {
       this.purrSynth.unlock();
       const intensity = Math.min(1, 0.45 + this.petRubAccum / 120);
       this.handleInput({

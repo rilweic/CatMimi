@@ -125,11 +125,21 @@ pub fn build_pet_menu(app: &AppHandle) -> tauri::Result<PetMenu> {
     let scale_100 = MenuItem::with_id(app, "scale:1.0", "100%", true, None::<&str>)?;
     let scale_125 = MenuItem::with_id(app, "scale:1.25", "125%", true, None::<&str>)?;
     let scale_150 = MenuItem::with_id(app, "scale:1.5", "150%", true, None::<&str>)?;
+    let scale_175 = MenuItem::with_id(app, "scale:1.75", "175%", true, None::<&str>)?;
+    let scale_200 = MenuItem::with_id(app, "scale:2.0", "200%", true, None::<&str>)?;
     let scale_menu = Submenu::with_items(
         app,
         "整体大小",
         true,
-        &[&scale_50, &scale_75, &scale_100, &scale_125, &scale_150],
+        &[
+            &scale_50,
+            &scale_75,
+            &scale_100,
+            &scale_125,
+            &scale_150,
+            &scale_175,
+            &scale_200,
+        ],
     )?;
 
     let click_through = CheckMenuItem::with_id(
@@ -209,7 +219,13 @@ pub fn build_tray(app: &AppHandle) -> tauri::Result<()> {
                 "bubble:off" => {
                     let _ = app.emit("pet-command", PetCommandPayload::SetKeyBubbleMode { mode: KeyBubbleMode::Off });
                 }
-                "scale:0.5" | "scale:0.75" | "scale:1.0" | "scale:1.25" | "scale:1.5" => {
+                "scale:0.5"
+                | "scale:0.75"
+                | "scale:1.0"
+                | "scale:1.25"
+                | "scale:1.5"
+                | "scale:1.75"
+                | "scale:2.0" => {
                     if let Ok(scale) = id.trim_start_matches("scale:").parse::<f64>() {
                         apply_window_scale(app, scale);
                         let _ = app.emit("pet-command", PetCommandPayload::SetScale { scale });

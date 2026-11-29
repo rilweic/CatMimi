@@ -21,3 +21,31 @@
 - **现状**：Release 工作流会在 `windows-latest` 上编译 Windows 分支，但 macOS 本机开发环境无法进行 Windows 系统级运行验证。
 - **影响**：编译错误会由 CI 暴露，但全局键鼠同步、隐私规则和系统兼容性仍需实机确认。
 - **做法**：发布 Windows 包后，在 Windows 机器上验证键鼠同步、密码输入隐私规则和隐私静音。
+
+## 4. Windows 安全判定在低级钩子回调内同步执行
+
+- **现状**：`src-tauri/src/input_hook.rs` 的 `kb_proc` 在 WH_KEYBOARD_LL 回调里直接调用 `is_secure_input_active()`，其中包含 `GetFocusedElement()` 等跨进程 UI Automation 查询。
+- **影响**：单次耗时超过 `LowLevelHooksTimeout`（默认 300ms）时 Windows 会静默摘掉钩子，键位同步与脱敏一起失效；应用无法感知。
+- **正确修法**：钩子回调只把事件入队，另起线程按前台窗口采样并缓存 secure 状态（窗口切换时失效），回调里只读缓存。
+- **决定**：2026-11-29 复审后记录；本轮只做到「UIA 不可用/查询失败按敏感处理（失败即屏蔽）」与 key_up 采样。
+
+## 5. 安装包未签名、未公证
+
+- **现状**：`src-tauri/tauri.conf.json` 没有签名配置，Release 工作流也没有 macOS `APPLE_CERTIFICATE` / Windows 签名相关 secrets。
+- **影响**：macOS 首次打开需右键「打开」绕过 Gatekeeper，Windows 会弹 SmartScreen，与安全叙事不符。
+- **正确修法**：配置 Developer ID + `notarytool` 公证、Windows EV/OV 证书，并在 CI 注入 secrets。
+- **决定**：等有发布证书后再做；README 与 Release 说明已注明未签名。
+
+## 6. WebView 未设置 CSP
+
+- **现状**：`src-tauri/tauri.conf.json` 的 `security.csp` 仍为 `null`（已把 `withGlobalTauri` 关掉，前端只走 `@tauri-apps/api` 包）。
+- **影响**：若将来引入远程内容或第三方脚本，缺少第二道注入防线；按键字符已在 Rust 侧脱敏，不再是「注入即可读密码」。
+- **正确修法**：设置 `default-src 'self'; img-src 'self' data:; media-src 'self' data:; style-src 'self' 'unsafe-inline'` 等策略，并在真机上回归猫包加载与音频播放。
+- **决定**：本地素材场景下风险低，先记录；改 CSP 需要真机验证，避免静默白屏。
+
+## 7. Release 工作流仍使用可变 action tag
+
+- **现状**：`.github/workflows/release.yml` 使用 `actions/checkout@v7`、`pnpm/action-setup@v4`、`actions/setup-node@v6`、`dtolnay/rust-toolchain@stable`、`swatinem/rust-cache@v2`、`tauri-apps/tauri-action@v1`、`actions/github-script@v7` 等可变引用。
+- **影响**：上游 tag 被移动或账户被攻破时，发布流水线会在 `contents: write` 权限下执行任意代码。
+- **正确修法**：把每个 action pin 到 commit SHA 并加 `# vX.Y.Z` 注释，配合 Dependabot 定期升级；构建与发布拆成两个 job，发布 job 才拿 `contents: write`。
+- **决定**：本轮只拆出了 `create-release` job 并用 `releaseId` 复用同一条 release、关闭 `persist-credentials`；SHA 固定留待后续统一处理。

@@ -73,22 +73,36 @@ export class TauriInputAdapter implements InputAdapter {
   ): Promise<void> {
     const granted = await invoke<boolean>('check_input_permission');
     onStatusChange(granted);
-    if (granted) {
-      await invoke<boolean>('start_global_hook_if_permitted');
+    if (granted && (await this.tryStartHook())) {
       return;
     }
 
+    // Either TCC has not granted Input Monitoring yet, or the tap failed to attach despite the
+    // grant. Keep polling and re-report status so the banner only disappears once the hook is
+    // actually running (README promises "授权后自动恢复").
+    if (this.permissionPollTimer !== null) {
+      window.clearInterval(this.permissionPollTimer);
+    }
     this.permissionPollTimer = window.setInterval(async () => {
       const ok = await invoke<boolean>('check_input_permission');
-      if (ok) {
-        if (this.permissionPollTimer !== null) {
-          window.clearInterval(this.permissionPollTimer);
-          this.permissionPollTimer = null;
-        }
-        await invoke<boolean>('start_global_hook_if_permitted');
-        onStatusChange(true);
+      if (!ok || !(await this.tryStartHook())) {
+        onStatusChange(false);
+        return;
       }
+      if (this.permissionPollTimer !== null) {
+        window.clearInterval(this.permissionPollTimer);
+        this.permissionPollTimer = null;
+      }
+      onStatusChange(true);
     }, 1500);
+  }
+
+  private async tryStartHook(): Promise<boolean> {
+    try {
+      return await invoke<boolean>('start_global_hook_if_permitted');
+    } catch {
+      return false;
+    }
   }
 
   async requestPermission(): Promise<void> {
@@ -132,6 +146,7 @@ export class TauriInputAdapter implements InputAdapter {
         this.listener({
           type: 'key_up',
           code: p.code,
+          isSecureInput: p.isSecureInput,
           timestamp,
         });
         break;

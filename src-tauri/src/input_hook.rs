@@ -50,6 +50,10 @@ impl GlobalInputPayload {
         modifiers: Option<ModifierFlagsPayload>,
         is_secure_input: bool,
     ) -> Self {
+        // ADR-0002: when secure input is active the character must never leave this process.
+        // The webview only needs `code` to place the paw animation; the label is suppressed by
+        // `is_secure_input`, so drop `key` here instead of trusting the frontend to ignore it.
+        let key = if is_secure_input { None } else { key };
         Self {
             kind,
             code: Some(code),
@@ -113,7 +117,10 @@ pub fn start_global_hook_if_permitted(app: AppHandle) -> bool {
 
     #[cfg(target_os = "windows")]
     {
-        windows_impl::spawn_hook_thread(app);
+        if !windows_impl::spawn_hook_thread(app) {
+            HOOK_STARTED.store(false, Ordering::SeqCst);
+            return false;
+        }
         true
     }
 
@@ -133,13 +140,18 @@ mod macos {
         CGEvent, CGEventFlags, CGEventTap, CGEventTapLocation, CGEventTapOptions,
         CGEventTapPlacement, CGEventType, EventField,
     };
-    use std::cell::RefCell;
+    use core_foundation::base::TCFType;
+    use core_foundation::mach_port::CFMachPort;
+    use std::cell::{Cell, RefCell};
     use std::collections::HashSet;
     use std::ffi::c_void;
     use std::process::Command;
+    use std::rc::Rc;
+    use std::time::{Duration, Instant};
 
     thread_local! {
         static HELD_MOD_KEYCODES: RefCell<HashSet<u16>> = RefCell::new(HashSet::new());
+        static LAST_MOUSE_MOVE_EMIT: Cell<Option<Instant>> = const { Cell::new(None) };
     }
 
     #[link(name = "Carbon", kind = "framework")]
@@ -151,15 +163,14 @@ mod macos {
     extern "C" {
         fn CGPreflightListenEventAccess() -> bool;
         fn CGRequestListenEventAccess() -> bool;
-    }
-
-    #[link(name = "ApplicationServices", kind = "framework")]
-    extern "C" {
-        fn AXIsProcessTrusted() -> bool;
+        fn CGEventTapEnable(tap: *mut c_void, enable: bool);
     }
 
     pub fn is_permission_granted() -> bool {
-        unsafe { CGPreflightListenEventAccess() || AXIsProcessTrusted() }
+        // Input Monitoring and Accessibility are separate TCC grants. Only ListenEvent allows
+        // creating the HID event tap, so checking AXIsProcessTrusted() here would report
+        // "granted" while CGEventTap::new keeps failing.
+        unsafe { CGPreflightListenEventAccess() }
     }
 
     pub fn request_permission() {
@@ -193,13 +204,30 @@ mod macos {
                 ];
 
                 let app_handle = app.clone();
+                // The window server disables taps whose callback is too slow and never re-enables
+                // them; keep a handle to the mach port so TapDisabledByTimeout can be recovered.
+                let tap_port: Rc<RefCell<Option<CFMachPort>>> = Rc::new(RefCell::new(None));
+                let port_for_callback = Rc::clone(&tap_port);
                 let tap_result = CGEventTap::new(
                     CGEventTapLocation::HID,
                     CGEventTapPlacement::HeadInsertEventTap,
                     CGEventTapOptions::ListenOnly,
                     events,
                     move |_proxy, event_type, event| {
-                        handle_cg_event(&app_handle, event_type, event);
+                        match event_type {
+                            CGEventType::TapDisabledByTimeout
+                            | CGEventType::TapDisabledByUserInput => {
+                                if let Some(port) = port_for_callback.borrow().as_ref() {
+                                    unsafe {
+                                        CGEventTapEnable(
+                                            port.as_concrete_TypeRef() as *mut c_void,
+                                            true,
+                                        )
+                                    };
+                                }
+                            }
+                            _ => handle_cg_event(&app_handle, event_type, event),
+                        }
                         None
                     },
                 );
@@ -208,6 +236,7 @@ mod macos {
                     let _ = tx.send(false);
                     return;
                 };
+                *tap_port.borrow_mut() = Some(tap.mach_port.clone());
 
                 let Ok(loop_source) = tap.mach_port.create_runloop_source(0) else {
                     let _ = tx.send(false);
@@ -315,6 +344,21 @@ mod macos {
             CGEventType::MouseMoved
             | CGEventType::LeftMouseDragged
             | CGEventType::RightMouseDragged => {
+                // Cap cursor traffic at ~60Hz: the tap is global and every emit crosses the IPC
+                // boundary, so forwarding 100+Hz moves just burns CPU and risks a slow-tap disable.
+                let should_emit = LAST_MOUSE_MOVE_EMIT.with(|cell| {
+                    let now = Instant::now();
+                    let due = cell
+                        .get()
+                        .is_none_or(|last| now.duration_since(last) >= Duration::from_millis(16));
+                    if due {
+                        cell.set(Some(now));
+                    }
+                    due
+                });
+                if !should_emit {
+                    return;
+                }
                 let (nx, ny) = normalize_macos_point(event);
                 let _ = app.emit(
                     "global-input",
@@ -352,9 +396,7 @@ mod macos {
                     GlobalInputPayload::pointer(InputKind::MouseUp, Some(button), None),
                 );
             }
-            _ => {
-                let _ = std::ptr::null::<c_void>();
-            }
+            _ => {}
         }
     }
 
@@ -527,8 +569,11 @@ mod windows_impl {
         static HELD_VKS: RefCell<HashSet<u32>> = RefCell::new(HashSet::new());
     }
 
-    pub fn spawn_hook_thread(app: AppHandle) {
-        std::thread::Builder::new()
+    /// Installs both low-level hooks and reports whether they actually attached, so the caller
+    /// can keep showing the permission banner instead of pretending the hook is running.
+    pub fn spawn_hook_thread(app: AppHandle) -> bool {
+        let (tx, rx) = std::sync::mpsc::channel::<bool>();
+        let spawned = std::thread::Builder::new()
             .name("cat-pet-win-hook".to_string())
             .spawn(move || unsafe {
                 let _ = CoInitializeEx(None, COINIT_APARTMENTTHREADED);
@@ -537,16 +582,32 @@ mod windows_impl {
                 APP_HANDLE.with(|cell| *cell.borrow_mut() = Some(app));
                 UIA.with(|cell| *cell.borrow_mut() = uia);
 
-                let _kb_hook = SetWindowsHookExW(WH_KEYBOARD_LL, Some(kb_proc), None, 0);
-                let _ms_hook = SetWindowsHookExW(WH_MOUSE_LL, Some(mouse_proc), None, 0);
+                let _kb_hook = match SetWindowsHookExW(WH_KEYBOARD_LL, Some(kb_proc), None, 0) {
+                    Ok(hook) => hook,
+                    Err(_) => {
+                        let _ = tx.send(false);
+                        return;
+                    }
+                };
+                let _ms_hook = match SetWindowsHookExW(WH_MOUSE_LL, Some(mouse_proc), None, 0) {
+                    Ok(hook) => hook,
+                    Err(_) => {
+                        let _ = tx.send(false);
+                        return;
+                    }
+                };
+                let _ = tx.send(true);
 
                 let mut msg = MSG::default();
                 while GetMessageW(&mut msg, None, 0, 0).as_bool() {
                     let _ = TranslateMessage(&msg);
                     DispatchMessageW(&msg);
                 }
-            })
-            .ok();
+                // Hook thread is gone (message loop exited) — let a later permission check retry.
+                HOOK_STARTED.store(false, Ordering::SeqCst);
+            });
+
+        spawned.is_ok() && rx.recv().unwrap_or(false)
     }
 
     fn is_key_down(vk: i32) -> bool {
@@ -562,10 +623,12 @@ mod windows_impl {
             let mut pid = 0u32;
             GetWindowThreadProcessId(hwnd, Some(&mut pid));
             if pid == 0 {
-                return false;
+                // Cannot identify the foreground process — fail closed rather than leak labels.
+                return true;
             }
             let Ok(handle) = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, false, pid) else {
-                return false;
+                // Typically an elevated/protected foreground app; we must not show its keystrokes.
+                return true;
             };
             let mut buf = [0u16; 260];
             let mut size = buf.len() as u32;
@@ -577,7 +640,7 @@ mod windows_impl {
             );
             let _ = CloseHandle(handle);
             if ok.is_err() || size == 0 {
-                return false;
+                return true;
             }
             let path = String::from_utf16_lossy(&buf[..size as usize]).to_ascii_lowercase();
             let exe = path.rsplit('\\').next().unwrap_or(&path);
@@ -591,20 +654,22 @@ mod windows_impl {
         }
         UIA.with(|cell| {
             let binding = cell.borrow();
+            // Fail closed: if UI Automation is unavailable we cannot prove the focused control is
+            // not a password box, so treat the input as sensitive instead of showing raw keys.
             let Some(uia) = binding.as_ref() else {
-                return false;
+                return true;
             };
             unsafe {
                 let Ok(el) = uia.GetFocusedElement() else {
-                    return false;
+                    return true;
                 };
-                el.CurrentIsPassword().map(|b| b.as_bool()).unwrap_or(false)
+                el.CurrentIsPassword().map(|b| b.as_bool()).unwrap_or(true)
             }
         })
     }
 
     unsafe extern "system" fn kb_proc(code: i32, wparam: WPARAM, lparam: LPARAM) -> LRESULT {
-        if code >= 0 {
+        if code >= 0 && lparam.0 != 0 {
             let kb = *(lparam.0 as *const KBDLLHOOKSTRUCT);
             let msg = wparam.0 as u32;
             let is_down = msg == WM_KEYDOWN || msg == WM_SYSKEYDOWN;
@@ -639,7 +704,9 @@ mod windows_impl {
                         || is_key_down(VK_LSHIFT.0 as i32)
                         || is_key_down(VK_RSHIFT.0 as i32),
                 };
-                let is_secure = if is_down { is_secure_input_active() } else { false };
+                // Sample on key_up too: if focus moved into a password field while a key was
+                // held, the key_up must still report secure so the frontend clears stale bubbles.
+                let is_secure = is_secure_input_active();
                 APP_HANDLE.with(|cell| {
                     if let Some(app) = cell.borrow().as_ref() {
                         let _ = app.emit(
@@ -660,7 +727,7 @@ mod windows_impl {
     }
 
     unsafe extern "system" fn mouse_proc(code: i32, wparam: WPARAM, lparam: LPARAM) -> LRESULT {
-        if code >= 0 {
+        if code >= 0 && lparam.0 != 0 {
             let ms = *(lparam.0 as *const MSLLHOOKSTRUCT);
             let msg = wparam.0 as u32;
             let (nx, ny) = normalize_win_point(ms.pt);

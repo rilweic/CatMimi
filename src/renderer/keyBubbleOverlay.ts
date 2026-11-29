@@ -30,6 +30,9 @@ export class KeyBubbleOverlay {
 
     const kb = manifest.keyboardArea;
     const total = items.length;
+    // Several bubbles can be anchored to the same key column (fast repeats); count how many
+    // share this column so they fan upward instead of stacking pixel-perfect on top of each other.
+    const seenInColumn = new Map<number, number>();
 
     items.forEach((item, index) => {
       let el = this.rendered.get(item.id);
@@ -56,7 +59,10 @@ export class KeyBubbleOverlay {
           Math.max(EDGE_MARGIN, rawX),
         );
         anchorY = kb.topY - ABOVE_KEYBOARD_GAP;
-        stackOffset = 0;
+        const column = Math.round(item.anchorCol * 1000);
+        const slot = seenInColumn.get(column) ?? 0;
+        seenInColumn.set(column, slot + 1);
+        stackOffset = slot * 26 * scale;
       } else {
         anchorX = manifest.keyBubbleAnchor.x;
         anchorY = manifest.keyBubbleAnchor.y;

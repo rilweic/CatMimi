@@ -189,6 +189,56 @@ function shouldShowShiftPrefix(code: string, key: string): boolean {
   return key.length > 1;
 }
 
+// Windows VK / macOS virtual keycodes that have no DOM `code`, used to turn the raw fallback
+// ("VK20", "KeyCode115") into a readable key name instead of showing the number.
+const WIN_VK_LABELS: Record<number, string> = {
+  20: '⇪',
+  33: 'PgUp',
+  34: 'PgDn',
+  35: 'End',
+  36: 'Home',
+  44: 'PrtSc',
+  45: 'Ins',
+  93: 'Menu',
+  144: 'Num',
+  145: 'ScrLk',
+};
+
+const MAC_KEYCODE_LABELS: Record<number, string> = {
+  57: '⇪',
+  65: 'Num.',
+  67: 'Num*',
+  69: 'Num+',
+  71: 'Clear',
+  75: 'Num/',
+  76: 'Num⏎',
+  78: 'Num-',
+  82: 'Num0',
+  83: 'Num1',
+  84: 'Num2',
+  85: 'Num3',
+  86: 'Num4',
+  87: 'Num5',
+  88: 'Num6',
+  89: 'Num7',
+  91: 'Num8',
+  92: 'Num9',
+  114: 'Ins',
+  115: 'Home',
+  116: 'PgUp',
+  117: '⌦',
+  119: 'End',
+  121: 'PgDn',
+};
+
+function formatLegacyKeyCode(code: string): string | null {
+  const match = /^(VK|KeyCode)(\d+)$/.exec(code);
+  if (!match) return null;
+  const numeric = Number(match[2]);
+  const table = match[1] === 'VK' ? WIN_VK_LABELS : MAC_KEYCODE_LABELS;
+  return table[numeric] ?? null;
+}
+
 function formatBaseKey(
   code: string,
   key: string,
@@ -215,7 +265,7 @@ function formatBaseKey(
   if (key && key.length === 1) {
     return key.toUpperCase();
   }
-  return key || code;
+  return key || formatLegacyKeyCode(code) || code;
 }
 
 /**
